@@ -49,7 +49,7 @@ I build with Java/Spring Boot, Python/FastAPI, Node.js, and TypeScript; operate 
 | [Sangeet](https://github.com/sumit-raghuvanshi/sangeet-OnWorking) | Real-time social music platform | Next.js, Fastify, Socket.io, Redis, Prisma |
 
 > [!TIP]
-> Visit the [live portfolio](https://sumit-raghuvanshi.github.io) to explore the projects through the interactive experience archive.
+> Visit the [live portfolio](https://sumit-raghuvanshi.github.io/3D-Portfolio/) to explore the projects through the interactive experience archive.
 
 ## 💼 Experience
 
