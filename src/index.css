@@ -19,6 +19,32 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.viewport-height {
+  height: 100vh;
+  height: 100svh;
+  min-height: 620px;
+}
+
+.mobile-nav-overlay {
+  opacity: 0;
+  transform: translateY(0.75rem) scale(0.985);
+  transition:
+    opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.mobile-nav-overlay.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@supports (height: 100dvh) {
+  .viewport-height {
+    height: 100dvh;
+  }
+}
+
 /* Continuous 5-Chapter Scroll Journey & Front-Overlap Parallax */
 .journey-chapter-sticky {
   position: sticky;
@@ -511,6 +537,40 @@ body {
     align-items: flex-start;
     gap: 12px;
     font-size: 13.5px;
+  }
+}
+
+@media (max-width: 767px) {
+  body {
+    -webkit-text-size-adjust: 100%;
+    overscroll-behavior-y: none;
+  }
+
+  .viewport-height {
+    min-height: 560px;
+  }
+
+  .site-navbar {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+
+  .hero-mobile-viewport {
+    padding-bottom: max(3.5rem, calc(env(safe-area-inset-bottom) + 1.25rem));
+  }
+
+  .mobile-nav-overlay {
+    padding-top: calc(env(safe-area-inset-top) + 4.5rem);
+    padding-bottom: calc(env(safe-area-inset-bottom) + 2rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .mobile-nav-overlay {
+    transition: none;
   }
 }
 

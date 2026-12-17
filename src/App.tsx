@@ -309,7 +309,7 @@ export default function App() {
             chapterRefs.current.home = el;
           }}
           aria-label="Home Hero"
-          className="journey-chapter journey-chapter-sticky h-screen min-h-[620px] hero-video-backdrop"
+          className="journey-chapter journey-chapter-sticky viewport-height hero-video-backdrop"
           style={{ zIndex: CHAPTER_Z_INDEX.home }}
         >
           <div
@@ -343,7 +343,7 @@ export default function App() {
           className="journey-chapter journey-chapter-sticky journey-chapter-overlap w-full"
           style={{ zIndex: CHAPTER_Z_INDEX.projects, height: '2880px' }}
         >
-          <div className="journey-sticky-viewport sticky top-0 h-screen min-h-[620px] w-full overflow-hidden">
+          <div className="journey-sticky-viewport sticky top-0 viewport-height w-full overflow-hidden">
             <div
               ref={(el) => {
                 stageRefs.current.projects = el;
@@ -381,7 +381,7 @@ export default function App() {
           className="journey-chapter journey-chapter-sticky journey-chapter-overlap w-full bg-[#ECE8E0]"
           style={{ zIndex: CHAPTER_Z_INDEX.experience, height: '3870px' }}
         >
-          <div className="journey-sticky-viewport sticky top-0 h-screen min-h-[680px] w-full overflow-hidden">
+          <div className="journey-sticky-viewport sticky top-0 viewport-height w-full overflow-hidden">
             <div
               ref={(el) => {
                 stageRefs.current.experience = el;

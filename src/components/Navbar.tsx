@@ -60,7 +60,7 @@ export function Navbar({
       <header
         data-testid="site-navbar"
         data-theme={isPaper ? 'paper' : isObsidian ? 'obsidian' : 'crimson'}
-        className={`fixed top-0 left-0 right-0 z-50 w-full px-5 sm:px-8 py-4 sm:py-5 flex justify-between items-center transition-colors duration-150 ${
+        className={`site-navbar fixed top-0 left-0 right-0 z-50 w-full px-5 sm:px-8 py-4 sm:py-5 flex justify-between items-center transition-colors duration-150 ${
           isPaper
             ? 'bg-[#ECE8E0]/88 text-[#141414] backdrop-blur-md border-b border-black/10'
             : isObsidian
@@ -193,8 +193,8 @@ export function Navbar({
       {/* Mobile overlay (z-index: 49, just beneath header toggle) */}
       <div
         aria-hidden={!mobileMenuOpen}
-        className={`fixed inset-0 z-[49] bg-[#6e0b05]/94 backdrop-blur-md flex flex-col justify-center items-start px-8 gap-8 md:hidden transition-opacity duration-300 ease-out ${
-          mobileMenuOpen ? 'opacity-100' : 'opacity-0'
+        className={`mobile-nav-overlay fixed inset-0 z-[49] bg-[#6e0b05]/94 backdrop-blur-md flex flex-col justify-center items-start px-8 gap-8 md:hidden ${
+          mobileMenuOpen ? 'is-open' : ''
         }`}
         style={{ pointerEvents: mobileMenuOpen ? 'auto' : 'none' }}
       >
