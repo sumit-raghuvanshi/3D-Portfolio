@@ -94,7 +94,7 @@ export const PORTFOLIO_PROFILE: PortfolioProfile = {
     github: 'https://github.com/sumit-raghuvanshi',
     linkedin: 'https://www.linkedin.com/in/sumit-raghuvanshi-75a3253a7/',
     leetcode: 'https://leetcode.com/u/Sumit_Raghuvanshi/',
-    resumePdf: '/assets/aistudio/Sumit_Raghuvanshi_265f8979.pdf',
+    resumePdf: `${import.meta.env.BASE_URL}assets/aistudio/Sumit_Raghuvanshi_265f8979.pdf`,
   },
   metrics: [
     {

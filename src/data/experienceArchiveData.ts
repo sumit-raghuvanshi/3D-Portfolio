@@ -66,7 +66,7 @@ export const EXPERIENCE_ARCHIVE_CHAPTERS: ExperienceArchiveChapter[] = [
     stack: ['Blender', 'Autodesk Maya', '3ds Max', 'UV Mapping'],
     creditLine: 'Freelance 3D Artist · Sumit Raghuvanshi. 制作実績',
     actionLabel: 'VIEW RESUME / 経歴を見る',
-    actionUrl: '/assets/aistudio/Sumit_Raghuvanshi_265f8979.pdf',
+    actionUrl: `${import.meta.env.BASE_URL}assets/aistudio/Sumit_Raghuvanshi_265f8979.pdf`,
   },
   {
     id: 'pbr-lookdev-2022',
@@ -124,7 +124,7 @@ export const EXPERIENCE_ARCHIVE_CHAPTERS: ExperienceArchiveChapter[] = [
     stack: ['Unreal Engine', 'Unity', 'PBR Assets', 'Blender'],
     creditLine: 'Real-time asset production · Sumit Raghuvanshi. 実時間描画',
     actionLabel: 'VIEW RESUME / 経歴を見る',
-    actionUrl: '/assets/aistudio/Sumit_Raghuvanshi_265f8979.pdf',
+    actionUrl: `${import.meta.env.BASE_URL}assets/aistudio/Sumit_Raghuvanshi_265f8979.pdf`,
   },
   {
     id: 'ccna-networking-2023',
@@ -182,7 +182,7 @@ export const EXPERIENCE_ARCHIVE_CHAPTERS: ExperienceArchiveChapter[] = [
     stack: ['BCA 2024', 'C++', 'SQL', 'OS & DBMS', 'HTML / CSS / JS'],
     creditLine: 'Graphic Era Hill University, Dehradun. 基礎課程',
     actionLabel: 'VIEW RESUME / 経歴を見る',
-    actionUrl: '/assets/aistudio/Sumit_Raghuvanshi_265f8979.pdf',
+    actionUrl: `${import.meta.env.BASE_URL}assets/aistudio/Sumit_Raghuvanshi_265f8979.pdf`,
   },
   {
     id: 'verzeo-java-intern-2024',
@@ -211,7 +211,7 @@ export const EXPERIENCE_ARCHIVE_CHAPTERS: ExperienceArchiveChapter[] = [
     stack: ['Java', 'Spring Boot', 'MySQL', 'REST APIs', 'Git RCA'],
     creditLine: 'Java Backend Development Intern · VERZEO. 実務研修',
     actionLabel: 'VIEW RESUME / 経歴を見る',
-    actionUrl: '/assets/aistudio/Sumit_Raghuvanshi_265f8979.pdf',
+    actionUrl: `${import.meta.env.BASE_URL}assets/aistudio/Sumit_Raghuvanshi_265f8979.pdf`,
   },
   {
     id: 'opengl-renderer-2025',

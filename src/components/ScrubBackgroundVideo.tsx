@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 
-const HERO_VIDEO_URL = '/assets/aistudio/animate_9d498844_b1a70b4a.mp4';
+const HERO_VIDEO_URL = `${import.meta.env.BASE_URL}assets/aistudio/animate_9d498844_b1a70b4a.mp4`;
 
 export function ScrubBackgroundVideo() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
