@@ -6,7 +6,7 @@
 
 Building resilient backend systems, grounded AI diagnostics, distributed data pipelines, and real-time 3D experiences.
 
-[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Visit_Now-9f120a?style=for-the-badge)](https://sumit-raghuvanshi.github.io)
+[![Live Portfolio](https://img.shields.io/badge/Live_Portfolio-Visit_Now-9f120a?style=for-the-badge)](https://sumit-raghuvanshi.github.io/3D-Portfolio/)
 [![GitHub](https://img.shields.io/badge/GitHub-sumit--raghuvanshi-181717?style=for-the-badge&logo=github)](https://github.com/sumit-raghuvanshi)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin)](https://www.linkedin.com/in/sumit-raghuvanshi-75a3253a7/)
 [![Resume](https://img.shields.io/badge/Resume-PDF-ef4444?style=for-the-badge&logo=adobeacrobatreader)](public/assets/aistudio/Sumit_Raghuvanshi_265f8979.pdf)
@@ -154,7 +154,7 @@ Open **http://localhost:3000/**.
 
 ## 🔗 Connect
 
-- [Live Portfolio](https://sumit-raghuvanshi.github.io)
+- [Live Portfolio](https://sumit-raghuvanshi.github.io/3D-Portfolio/)
 - [GitHub](https://github.com/sumit-raghuvanshi)
 - [LinkedIn](https://www.linkedin.com/in/sumit-raghuvanshi-75a3253a7/)
 - [LeetCode](https://leetcode.com/u/Sumit_Raghuvanshi/)
