@@ -5,7 +5,7 @@ import { useTypewriter } from '../hooks/useTypewriter';
 
 const HERO_PROMPT_TEXT =
   'Glad you stopped in. Good taste tends to find us. Now, what are we building?';
-const CONTACT_EMAIL = '36sraghuvasnhi@gmail.com';
+const CONTACT_EMAIL = '36sraghuvanshi@gmail.com';
 
 interface HeroSectionProps {
   onSelectPanel: (panelId: AgencyPanelId) => void;
@@ -64,13 +64,12 @@ export function HeroSection({ onSelectPanel, onOpenSelectedWork }: HeroSectionPr
 
   return (
     <main className="hero-mobile-viewport viewport-height relative z-[1] flex flex-col justify-end pb-14 sm:pb-12 md:justify-center md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden">
-      <div className="max-w-xl relative z-10">
+      <div className="hero-mobile-copy max-w-xl relative z-10">
         {/* 1. Blurred intro label */}
         <p
           aria-hidden="true"
-          className="pointer-events-none select-none mb-5 sm:mb-6"
+          className="hero-mobile-intro pointer-events-none select-none mb-5 sm:mb-6"
           style={{
-            fontSize: 'clamp(18px, 4vw, 26px)',
             lineHeight: 1.3,
             fontWeight: 400,
             color: '#fff',
@@ -89,9 +88,8 @@ export function HeroSection({ onSelectPanel, onOpenSelectedWork }: HeroSectionPr
         {/* 2. Typewriter text */}
         <p
           aria-label={HERO_PROMPT_TEXT}
-          className="text-white mb-5 sm:mb-6 drop-shadow-[0_1px_12px_rgba(0,0,0,0.28)]"
+          className="hero-mobile-prompt text-white mb-5 sm:mb-6 drop-shadow-[0_1px_12px_rgba(0,0,0,0.28)]"
           style={{
-            fontSize: 'clamp(18px, 4vw, 26px)',
             lineHeight: 1.35,
             fontWeight: 400,
             minHeight: '54px',
@@ -110,7 +108,7 @@ export function HeroSection({ onSelectPanel, onOpenSelectedWork }: HeroSectionPr
 
         {/* 3. Action pill buttons */}
         <div
-          className="flex flex-wrap gap-y-1"
+          className="hero-mobile-pills flex flex-wrap gap-y-1"
           style={{
             opacity: pillsVisible ? 1 : 0,
             transform: pillsVisible ? 'translateY(0)' : 'translateY(8px)',
@@ -123,7 +121,7 @@ export function HeroSection({ onSelectPanel, onOpenSelectedWork }: HeroSectionPr
               key={pill.id}
               type="button"
               onClick={() => onSelectPanel(pill.id)}
-              className="inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-250 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+              className="hero-mobile-pill inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-250 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
             >
               {pill.label}
             </button>
@@ -133,7 +131,7 @@ export function HeroSection({ onSelectPanel, onOpenSelectedWork }: HeroSectionPr
             type="button"
             onClick={handleCopyEmail}
             aria-label={`Copy email address ${CONTACT_EMAIL}`}
-            className="inline-flex items-center justify-center gap-2 sm:gap-3 text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-white hover:text-black transition-colors duration-250 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+            className="hero-mobile-email inline-flex items-center justify-center gap-2 sm:gap-3 text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-white hover:text-black transition-colors duration-250 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
           >
             <span>
               {copied ? 'Copied: ' : 'Reach us: '}
@@ -167,7 +165,7 @@ export function HeroSection({ onSelectPanel, onOpenSelectedWork }: HeroSectionPr
           onOpenSelectedWork();
         }}
         aria-label="Scroll to Selected Work projects"
-        className="absolute bottom-4 right-5 sm:bottom-8 sm:right-8 z-10 inline-flex items-center gap-2 text-[12px] sm:text-[13px] tracking-[0.06em] uppercase text-white/80 hover:text-white transition-colors duration-250 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+        className="hero-mobile-scroll absolute bottom-4 right-5 sm:bottom-8 sm:right-8 z-10 inline-flex items-center gap-2 text-[12px] sm:text-[13px] tracking-[0.06em] uppercase text-white/80 hover:text-white transition-colors duration-250 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
         style={{
           opacity: pillsVisible ? 1 : 0,
           transform: pillsVisible ? 'translateY(0)' : 'translateY(6px)',

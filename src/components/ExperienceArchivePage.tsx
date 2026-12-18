@@ -1253,7 +1253,12 @@ export function ExperienceArchivePage({
             </div>
           </div>
 
-          <div className="vhs-detail-poster-wrap">
+          <button
+            type="button"
+            onClick={closeDetailSheet}
+            aria-label="Close experience details"
+            className="vhs-detail-poster-wrap vhs-detail-poster-button"
+          >
             <svg className="vhs-detail-poster" viewBox="0 0 474 900" aria-hidden="true">
               <defs>
                 <filter id="vhs-ink-bleed" x="-20%" y="-20%" width="140%" height="140%">
@@ -1405,7 +1410,7 @@ export function ExperienceArchivePage({
                 </text>
               </g>
             </svg>
-          </div>
+          </button>
         </div>
       </div>
     </div>

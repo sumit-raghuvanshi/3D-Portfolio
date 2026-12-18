@@ -1,5 +1,6 @@
 import { ArrowUpRight, X } from 'lucide-react';
 import { useEffect } from 'react';
+import type { MouseEvent } from 'react';
 import type { PortfolioProject } from '../data/portfolioData';
 import { PROJECT_MEDIA } from '../data/portfolioMedia';
 
@@ -28,6 +29,15 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
   const media = PROJECT_MEDIA[project.id];
 
+  const handleCardClick = (event: MouseEvent<HTMLDivElement>) => {
+    event.stopPropagation();
+    const target = event.target;
+    if (target instanceof Element && target.closest('a, button')) {
+      return;
+    }
+    onClose();
+  };
+
   const getModalAnimationClass = (id: string) => {
     switch (id) {
       case 'praman-rag':
@@ -45,19 +55,38 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
     }
   };
 
+  const getModalOverlayAnimationClass = (id: string) => {
+    switch (id) {
+      case 'praman-rag':
+        return 'modal-overlay-praman';
+      case 'sentinellake':
+        return 'modal-overlay-sentinel';
+      case 'noc-pulse-sentinel':
+        return 'modal-overlay-noc';
+      case 'neural-network-visualizer':
+        return 'modal-overlay-neural';
+      case 'sangeet':
+        return 'modal-overlay-sangeet';
+      default:
+        return 'modal-overlay-praman';
+    }
+  };
+
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6 bg-[#240503]/80 backdrop-blur-md"
+      className={`fixed inset-0 z-[90] flex items-center justify-center p-4 sm:p-6 bg-[#08111a]/82 backdrop-blur-md ${getModalOverlayAnimationClass(
+        project.id
+      )}`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
       onClick={onClose}
     >
       <div
-        className={`relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#2a0704]/95 text-white border border-white/20 rounded-2xl shadow-2xl ${getModalAnimationClass(
+        className={`relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#111827]/96 text-white border border-white/20 rounded-2xl shadow-2xl ${getModalAnimationClass(
           project.id
         )}`}
-        onClick={(event) => event.stopPropagation()}
+        onClick={handleCardClick}
       >
         <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#1e0402] border-b border-white/15">
           <img
@@ -70,7 +99,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
             type="button"
             onClick={onClose}
             aria-label="Close project details"
-            className="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/70 border border-white/20 text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+            className="project-modal-close absolute top-4 right-4 w-10 h-10 rounded-full bg-black/70 border border-white/20 text-white flex items-center justify-center hover:bg-white hover:text-black transition-colors duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
           >
             <X className="w-4 h-4" />
           </button>

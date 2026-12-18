@@ -1276,52 +1276,6 @@ export function ProjectsBlendySlider({
           </div>
         </header>
 
-        {/* Left-side project navigation sidebar (active item only, inactive hidden) */}
-        <div className="blendy-left-sidebar" aria-label="Project navigation sidebar">
-          <div className="flex flex-col gap-1.5">
-            {slides.map(({ project, theme }, idx) => {
-              const isCurrent = displayedTabIndex === idx;
-              if (!isCurrent) return null;
-              return (
-                <div
-                  key={project.id}
-                  className="flex flex-col gap-2 p-3 sm:p-4 rounded-xl bg-black/50 backdrop-blur-md border border-white/20 shadow-xl max-w-[260px]"
-                >
-                  <div className="text-[10px] sm:text-[11px] uppercase tracking-[0.18em] text-white/60 font-semibold">
-                    Project {String(idx + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => navigateProjectIndex(idx)}
-                    className="text-left font-bold text-white text-[15px] sm:text-[18px] tracking-tight hover:opacity-85 transition-opacity truncate"
-                    style={{ fontFamily: 'var(--font-heading)' }}
-                  >
-                    {theme.tabLabel}
-                  </button>
-                  <div className="flex items-center gap-2 pt-1">
-                    <button
-                      type="button"
-                      onClick={() => navigateProjectIndex(idx - 1, -1)}
-                      className="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/25 text-white text-[11.5px] transition-colors cursor-pointer"
-                      aria-label="Previous project"
-                    >
-                      ← Prev
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => navigateProjectIndex(idx + 1, 1)}
-                      className="px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/25 text-white text-[11.5px] transition-colors cursor-pointer"
-                      aria-label="Next project"
-                    >
-                      Next →
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
         {/* Bottom-left animated project stepper (replaces prev arrow) */}
         <div ref={stepperUiRef} className="blendy-stepper-dock" aria-label="Project progress controls">
           <span key={`idx-${displayedTabIndex}`} className="blendy-step-counter blendy-caption-swap">

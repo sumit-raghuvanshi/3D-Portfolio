@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 
 const HERO_VIDEO_URL = `${import.meta.env.BASE_URL}assets/aistudio/animate_9d498844_b1a70b4a.mp4`;
+const MOBILE_FALLBACK_TIME_RATIO = 0.4;
 
 export function ScrubBackgroundVideo() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -18,11 +19,29 @@ export function ScrubBackgroundVideo() {
 
     video.pause();
 
+    const seekToMobileFallback = () => {
+      const dur = durationRef.current || (Number.isFinite(video.duration) ? video.duration : 0);
+      if (dur <= 0) {
+        return;
+      }
+
+      const isMobileLayout =
+        window.innerWidth <= 767 || window.matchMedia('(pointer: coarse)').matches;
+      if (!isMobileLayout) {
+        return;
+      }
+
+      const fallbackTime = dur * MOBILE_FALLBACK_TIME_RATIO;
+      targetTimeRef.current = fallbackTime;
+      video.currentTime = fallbackTime;
+    };
+
     const onLoadedMetadata = () => {
       if (Number.isFinite(video.duration) && video.duration > 0) {
         durationRef.current = video.duration;
       }
       video.pause();
+      seekToMobileFallback();
     };
 
     if (video.readyState >= 1) {
@@ -30,6 +49,8 @@ export function ScrubBackgroundVideo() {
     } else {
       video.addEventListener('loadedmetadata', onLoadedMetadata, { once: true });
     }
+
+    video.addEventListener('loadeddata', seekToMobileFallback, { once: true });
 
     const tick = () => {
       const el = videoRef.current;
@@ -86,6 +107,9 @@ export function ScrubBackgroundVideo() {
     };
 
     const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType === 'touch') {
+        return;
+      }
       updateFromClientX(event.clientX);
     };
 
@@ -101,6 +125,7 @@ export function ScrubBackgroundVideo() {
         window.cancelAnimationFrame(rafRef.current);
       }
       video.removeEventListener('loadedmetadata', onLoadedMetadata);
+      video.removeEventListener('loadeddata', seekToMobileFallback);
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('mousemove', handleMouseMove);
     };

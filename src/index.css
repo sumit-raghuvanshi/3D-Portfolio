@@ -7,6 +7,8 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scroll-padding-top: 0;
 }
 
 body {
@@ -15,6 +17,7 @@ body {
   margin: 0;
   padding: 0;
   overflow-x: clip;
+  overscroll-behavior-y: contain;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -102,6 +105,18 @@ body {
   object-position: 44% center;
 }
 
+.hero-mobile-intro,
+.hero-mobile-prompt {
+  font-size: clamp(18px, 4vw, 26px);
+}
+
+@media (max-width: 767px) {
+  .hero-video-media {
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
+
 @media (min-width: 768px) {
   .hero-video-media {
     left: 24%;
@@ -149,6 +164,8 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  animation: about-meadow-grass-sway 8.5s ease-in-out infinite;
+  transform-origin: 50% 100%;
 }
 
 .about-meadow-video {
@@ -157,6 +174,19 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  animation: about-meadow-grass-sway 8.5s ease-in-out infinite;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+@keyframes about-meadow-grass-sway {
+  0%,
+  100% {
+    transform: translate3d(-0.55%, 0, 0) scale(1.025);
+  }
+  50% {
+    transform: translate3d(0.55%, 0, 0) scale(1.025);
+  }
 }
 
 .about-meadow-topbar {
@@ -543,7 +573,7 @@ body {
 @media (max-width: 767px) {
   body {
     -webkit-text-size-adjust: 100%;
-    overscroll-behavior-y: none;
+    touch-action: pan-y pinch-zoom;
   }
 
   .viewport-height {
@@ -555,12 +585,56 @@ body {
   }
 
   .hero-mobile-viewport {
-    padding-bottom: max(3.5rem, calc(env(safe-area-inset-bottom) + 1.25rem));
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+    padding-bottom: max(4.25rem, calc(env(safe-area-inset-bottom) + 2.75rem));
+  }
+
+  .hero-mobile-copy {
+    width: 100%;
+  }
+
+  .hero-mobile-intro {
+    display: none;
+  }
+
+  .hero-mobile-prompt {
+    font-size: clamp(19px, 5vw, 21px);
+    line-height: 1.28;
+    min-height: 3.2em;
+    margin-bottom: 1rem;
+  }
+
+  .hero-mobile-pills {
+    gap: 0.25rem 0;
+  }
+
+  .hero-mobile-pill,
+  .hero-mobile-email {
+    font-size: 12px;
+    line-height: 1.25;
+    padding: 0.55em 0.9em;
+    margin: 0 0.2em 0.35em;
+  }
+
+  .hero-mobile-email {
+    width: calc(100% - 0.4em);
+    justify-content: space-between;
+  }
+
+  .hero-mobile-scroll {
+    right: max(1.25rem, env(safe-area-inset-right));
+    bottom: max(1.15rem, calc(env(safe-area-inset-bottom) + 0.75rem));
+    font-size: 11px;
   }
 
   .mobile-nav-overlay {
     padding-top: calc(env(safe-area-inset-top) + 4.5rem);
     padding-bottom: calc(env(safe-area-inset-bottom) + 2rem);
+  }
+
+  .project-modal-close {
+    display: none;
   }
 }
 
@@ -2103,6 +2177,14 @@ body {
   align-items: center;
 }
 
+.vhs-detail-poster-button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
 .vhs-detail-poster {
   height: min(100%, 78vh);
   width: min(38vw, calc(78vh * 474 / 900));
@@ -2181,9 +2263,8 @@ body {
     display: none;
   }
 
-  .vhs-detail-close {
-    left: 16px;
-    top: 18px;
+  .vhs-archive-root .vhs-detail-close {
+    display: none;
   }
 
   .vhs-detail-brand {
@@ -2220,6 +2301,27 @@ body {
 }
 
 /* About Me — Smooth Infinite Skills Text Marquee */
+@keyframes skills-heading-whip {
+  0%,
+  78%,
+  100% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+  }
+  86% {
+    transform: translate3d(2px, -1px, 0) skewX(-1.8deg);
+  }
+  94% {
+    transform: translate3d(-1px, 0, 0) skewX(1.2deg);
+  }
+}
+
+.skills-heading-whip {
+  display: inline-block;
+  transform-origin: 12% 100%;
+  animation: skills-heading-whip 7s ease-in-out infinite;
+  will-change: transform;
+}
+
 @keyframes about-skills-marquee-left {
   0% {
     transform: translate3d(0, 0, 0);
@@ -2251,12 +2353,12 @@ body {
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: about-skills-marquee-left 32s linear infinite;
+  animation: about-skills-marquee-left 52s linear infinite;
 }
 
 .about-skills-marquee-track.is-reverse {
   animation-name: about-skills-marquee-right;
-  animation-duration: 36s;
+  animation-duration: 58s;
 }
 
 .about-skills-marquee-wrap:hover .about-skills-marquee-track {
@@ -2288,6 +2390,27 @@ body {
   color: #ffffff;
 }
 
+.about-skills-marquee-text {
+  display: inline-block;
+  transform-origin: 50% 100%;
+  animation: about-skills-whip 6.4s ease-in-out infinite;
+  animation-delay: var(--whip-delay, 0s);
+}
+
+@keyframes about-skills-whip {
+  0%,
+  82%,
+  100% {
+    transform: translate3d(0, 0, 0) skewX(0deg);
+  }
+  88% {
+    transform: translate3d(1px, -1px, 0) skewX(-2deg);
+  }
+  94% {
+    transform: translate3d(-1px, 0, 0) skewX(1.4deg);
+  }
+}
+
 .about-skills-marquee-sep {
   color: rgba(255, 255, 255, 0.36);
   font-weight: 400;
@@ -2309,6 +2432,13 @@ body {
     flex-wrap: wrap;
   }
 
+  .about-skills-marquee-text,
+  .skills-heading-whip,
+  .about-meadow-plate,
+  .about-meadow-video {
+    animation: none;
+  }
+
   .about-skills-marquee-group[aria-hidden='true'] {
     display: none;
   }
@@ -2321,31 +2451,155 @@ body {
 
 /* Unique Project Modal Opening Animations */
 @keyframes open-praman {
-  0% { opacity: 0; transform: scale(0.92) translateY(24px) perspective(1000px) rotateX(4deg); }
-  100% { opacity: 1; transform: scale(1) translateY(0) perspective(1000px) rotateX(0deg); }
+  0% {
+    opacity: 0;
+    clip-path: inset(18% 0 18% 0);
+    transform: scale(0.94) translateY(28px) perspective(1100px) rotateX(7deg);
+    filter: blur(10px);
+  }
+  62% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: scale(1) translateY(0) perspective(1100px) rotateX(0deg);
+    filter: blur(0);
+  }
 }
 @keyframes open-sentinel {
-  0% { opacity: 0; clip-path: circle(0% at 50% 50%); transform: scale(0.96); }
-  100% { opacity: 1; clip-path: circle(120% at 50% 50%); transform: scale(1); }
+  0% {
+    opacity: 0;
+    clip-path: circle(0% at 50% 50%);
+    transform: scale(0.88) rotate(-3deg);
+  }
+  72% {
+    clip-path: circle(112% at 50% 50%);
+  }
+  100% {
+    opacity: 1;
+    clip-path: circle(150% at 50% 50%);
+    transform: scale(1) rotate(0deg);
+  }
 }
 @keyframes open-noc {
-  0% { opacity: 0; transform: translateY(40px) scale(0.95); filter: drop-shadow(0 0 0 rgba(217,38,28,0)); }
-  100% { opacity: 1; transform: translateY(0) scale(1); filter: drop-shadow(0 20px 40px rgba(217,38,28,0.35)); }
+  0% {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-42px) skewX(-7deg) scale(0.97);
+  }
+  68% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0) skewX(0deg) scale(1);
+  }
 }
 @keyframes open-neural {
-  0% { opacity: 0; transform: rotateY(-18deg) scale(0.9); }
-  100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+  0% {
+    opacity: 0;
+    transform-origin: left center;
+    transform: rotateY(-72deg) translateX(-24px) scale(0.94);
+    filter: brightness(0.65);
+  }
+  100% {
+    opacity: 1;
+    transform-origin: left center;
+    transform: rotateY(0deg) translateX(0) scale(1);
+    filter: brightness(1);
+  }
 }
 @keyframes open-sangeet {
-  0% { opacity: 0; transform: translateY(30px) scale(0.94); }
-  100% { opacity: 1; transform: translateY(0) scale(1); }
+  0% {
+    opacity: 0;
+    clip-path: circle(7% at 88% 12%);
+    transform: translateY(36px) scale(0.72) rotate(8deg);
+    border-radius: 50%;
+  }
+  72% {
+    clip-path: circle(78% at 88% 12%);
+    border-radius: 18px;
+  }
+  100% {
+    opacity: 1;
+    clip-path: circle(150% at 88% 12%);
+    transform: translateY(0) scale(1) rotate(0deg);
+    border-radius: 16px;
+  }
 }
 
-.modal-anim-praman { animation: open-praman 0.52s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.modal-anim-sentinel { animation: open-sentinel 0.58s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.modal-anim-noc { animation: open-noc 0.54s cubic-bezier(0.16, 1, 0.3, 1) both; }
-.modal-anim-neural { animation: open-neural 0.56s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
-.modal-anim-sangeet { animation: open-sangeet 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes overlay-praman {
+  0% { opacity: 0; backdrop-filter: blur(0); }
+  100% { opacity: 1; backdrop-filter: blur(12px); }
+}
+@keyframes overlay-sentinel {
+  0% { opacity: 0; transform: scale(1.025); backdrop-filter: blur(0); }
+  100% { opacity: 1; transform: scale(1); backdrop-filter: blur(12px); }
+}
+@keyframes overlay-noc {
+  0% { opacity: 0; transform: translateY(16px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes overlay-neural {
+  0% { opacity: 0; filter: saturate(0.4); }
+  100% { opacity: 1; filter: saturate(1); }
+}
+@keyframes overlay-sangeet {
+  0% {
+    opacity: 0;
+    clip-path: circle(0% at 88% 12%);
+    background-color: rgba(8, 17, 26, 0);
+  }
+  100% {
+    opacity: 1;
+    clip-path: circle(150% at 88% 12%);
+    background-color: rgba(8, 17, 26, 0.82);
+  }
+}
+
+.modal-anim-praman {
+  animation: open-praman 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: 50% 58%;
+}
+.modal-anim-sentinel {
+  animation: open-sentinel 0.76s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: 50% 50%;
+}
+.modal-anim-noc {
+  animation: open-noc 0.68s cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-origin: left center;
+}
+.modal-anim-neural {
+  animation: open-neural 0.74s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  perspective: 1400px;
+}
+.modal-anim-sangeet {
+  animation: open-sangeet 0.82s cubic-bezier(0.22, 1.15, 0.36, 1) both;
+  transform-origin: 88% 12%;
+}
+
+.modal-overlay-praman { animation: overlay-praman 0.48s ease-out both; }
+.modal-overlay-sentinel { animation: overlay-sentinel 0.58s ease-out both; }
+.modal-overlay-noc { animation: overlay-noc 0.5s cubic-bezier(0.16, 1, 0.3, 1) both; }
+.modal-overlay-neural { animation: overlay-neural 0.56s ease-out both; }
+.modal-overlay-sangeet { animation: overlay-sangeet 0.62s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .modal-anim-praman,
+  .modal-anim-sentinel,
+  .modal-anim-noc,
+  .modal-anim-neural,
+  .modal-anim-sangeet,
+  .modal-overlay-praman,
+  .modal-overlay-sentinel,
+  .modal-overlay-noc,
+  .modal-overlay-neural,
+  .modal-overlay-sangeet {
+    animation: none;
+  }
+}
 
 /* Left-side project navigation sidebar in Selected Work */
 .blendy-left-sidebar {

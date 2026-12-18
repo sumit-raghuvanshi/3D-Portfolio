@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { getAllSkills, PORTFOLIO_PROFILE, SKILL_GROUPS } from '../data/portfolioData';
 
 const ALL_SKILLS = getAllSkills();
@@ -23,7 +24,7 @@ export function PortfolioSection() {
               03 · Skills
             </div>
             <h2
-              className="text-[34px] sm:text-[46px] lg:text-[52px] tracking-tight font-medium text-white leading-[1.06] drop-shadow-[0_2px_14px_rgba(64,6,3,0.28)]"
+              className="skills-heading-whip text-[34px] sm:text-[46px] lg:text-[52px] tracking-tight font-medium text-white leading-[1.06] drop-shadow-[0_2px_14px_rgba(64,6,3,0.28)]"
               style={{ fontFamily: 'var(--font-heading)', textWrap: 'balance' }}
             >
               Core Engineering &amp; 3D Stack
@@ -97,9 +98,18 @@ export function PortfolioSection() {
                     aria-hidden={copyIdx === 1}
                     className="about-skills-marquee-group"
                   >
-                    {row.items.map((skill) => (
+                    {row.items.map((skill, skillIdx) => (
                       <span key={`${row.id}-${copyIdx}-${skill}`} className="about-skills-marquee-item">
-                        <span>{skill}</span>
+                        <span
+                          className="about-skills-marquee-text"
+                          style={
+                            {
+                              '--whip-delay': `${(skillIdx % 8) * -0.72}s`,
+                            } as CSSProperties
+                          }
+                        >
+                          {skill}
+                        </span>
                         <span aria-hidden="true" className="about-skills-marquee-sep">
                           /
                         </span>
