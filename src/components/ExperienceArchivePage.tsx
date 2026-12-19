@@ -289,8 +289,12 @@ export function ExperienceArchivePage({
       if (!detailEl) return;
 
       const coverFace = getActiveCoverFace();
-      if (coverFace && !reducedMotion && typeof coverFace.animate === 'function') {
+      const coverAnimationDelay = 850;
+      const previousTransformOrigin = coverFace?.style.transformOrigin ?? '';
+
+      if (coverFace && typeof coverFace.animate === 'function') {
         coverFace.getAnimations().forEach((animation) => animation.cancel());
+        coverFace.style.transformOrigin = 'left center';
         const coverAnimation = coverFace.animate(
           [
             {
@@ -322,10 +326,21 @@ export function ExperienceArchivePage({
           }
         );
         coverAnimation.finished
-          .then(() => coverAnimation.cancel())
-          .catch(() => coverAnimation.cancel());
+          .then(() => {
+            coverAnimation.cancel();
+            coverFace.style.transformOrigin = previousTransformOrigin;
+            detailEl.style.zIndex = '85';
+          })
+          .catch(() => {
+            coverAnimation.cancel();
+            coverFace.style.transformOrigin = previousTransformOrigin;
+            detailEl.style.zIndex = '85';
+          });
+      } else {
+        detailEl.style.zIndex = '85';
       }
 
+      detailEl.style.zIndex = coverFace ? '9' : '85';
       const coverRect = getActiveCoverRect();
       const vw = window.innerWidth || 1440;
       const vh = window.innerHeight || 900;
@@ -343,6 +358,7 @@ export function ExperienceArchivePage({
         ],
         {
           duration: dur,
+          delay: coverAnimationDelay,
           easing: 'cubic-bezier(.76,0,.18,1)',
           fill: 'both',
         }
@@ -355,7 +371,7 @@ export function ExperienceArchivePage({
           [{ transform: 'translateY(110%)' }, { transform: 'translateY(0)' }],
           {
             duration: reducedMotion ? 1 : 900,
-            delay: reducedMotion ? 0 : 620 + idx * 75,
+            delay: reducedMotion ? 0 : coverAnimationDelay + 620 + idx * 75,
             easing: 'cubic-bezier(.2,.8,.2,1)',
             fill: 'both',
           }
@@ -375,7 +391,7 @@ export function ExperienceArchivePage({
             [{ transform: 'scale(0)' }, { transform: 'scale(1)' }],
             {
               duration: 1150,
-              delay: 420 + circleSpec.delay,
+              delay: coverAnimationDelay + 420 + circleSpec.delay,
               easing: 'cubic-bezier(.22,.9,.32,1)',
               fill: 'both',
             }
