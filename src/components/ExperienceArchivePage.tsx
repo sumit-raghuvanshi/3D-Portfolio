@@ -239,8 +239,7 @@ export function ExperienceArchivePage({
     [reducedMotion]
   );
 
-  // Measure cover face rect for clip-path open/close sheet origin
-  const getActiveCoverRect = useCallback(() => {
+  const getActiveCoverFace = useCallback(() => {
     const sim = simRef.current;
     let bestEl: HTMLDivElement | null = null;
     let bestAbs = Infinity;
@@ -253,7 +252,13 @@ export function ExperienceArchivePage({
       }
     }
 
-    const coverFace = bestEl?.querySelector('.vhs-cv') as HTMLElement | null;
+    return bestEl?.querySelector('.vhs-cv') as HTMLElement | null;
+  }, []);
+
+  // Measure cover face rect for clip-path open/close sheet origin
+  const getActiveCoverRect = useCallback(() => {
+    const sim = simRef.current;
+    const coverFace = getActiveCoverFace();
     const rect = coverFace?.getBoundingClientRect();
     if (rect && rect.width > 12 && rect.height > 12) {
       return rect;
@@ -264,7 +269,7 @@ export function ExperienceArchivePage({
     const left = sim.W / 2 - fallbackW / 2;
     const top = sim.cyPx - fallbackH / 2;
     return new DOMRect(left, top, fallbackW, fallbackH);
-  }, []);
+  }, [getActiveCoverFace]);
 
   const openDetailSheet = useCallback(() => {
     const sim = simRef.current;
@@ -282,6 +287,44 @@ export function ExperienceArchivePage({
     requestAnimationFrame(() => {
       const detailEl = detailRef.current;
       if (!detailEl) return;
+
+      const coverFace = getActiveCoverFace();
+      if (coverFace && !reducedMotion && typeof coverFace.animate === 'function') {
+        coverFace.getAnimations().forEach((animation) => animation.cancel());
+        const coverAnimation = coverFace.animate(
+          [
+            {
+              transform:
+                'rotateY(90deg) translateZ(calc(var(--vhs-ws) / 2)) scale(0.96)',
+              opacity: 0.82,
+            },
+            {
+              transform:
+                'rotateY(42deg) translateZ(calc(var(--vhs-ws) / 2)) scale(1.01)',
+              opacity: 1,
+              offset: 0.38,
+            },
+            {
+              transform:
+                'rotateY(0deg) translateZ(calc(var(--vhs-ws) / 2)) scale(1.04)',
+              opacity: 1,
+              offset: 0.78,
+            },
+            {
+              transform:
+                'rotateY(0deg) translateZ(calc(var(--vhs-ws) / 2)) scale(1)',
+              opacity: 1,
+            },
+          ],
+          {
+            duration: 850,
+            easing: 'cubic-bezier(.22,.8,.24,1)',
+          }
+        );
+        coverAnimation.finished
+          .then(() => coverAnimation.cancel())
+          .catch(() => coverAnimation.cancel());
+      }
 
       const coverRect = getActiveCoverRect();
       const vw = window.innerWidth || 1440;
@@ -345,7 +388,7 @@ export function ExperienceArchivePage({
         }
       });
     });
-  }, [getActiveCoverRect, reducedMotion]);
+  }, [getActiveCoverFace, getActiveCoverRect, reducedMotion]);
 
   const closeDetailSheet = useCallback(() => {
     const sim = simRef.current;
