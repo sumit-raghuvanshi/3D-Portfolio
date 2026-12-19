@@ -42,7 +42,7 @@ test('filterProjectsByCategory filters accurately per domain', () => {
 
 test('portfolio profile and resume records preserve verified details and links', () => {
   assert.equal(PORTFOLIO_PROFILE.name, 'Sumit Raghuvanshi');
-  assert.equal(PORTFOLIO_PROFILE.email, '36sraghuvasnhi@gmail.com');
+  assert.equal(PORTFOLIO_PROFILE.email, '36sraghuvanshi@gmail.com');
   assert.ok(PORTFOLIO_PROFILE.links.github.startsWith('https://github.com/'));
   assert.ok(PORTFOLIO_PROFILE.links.linkedin.startsWith('https://www.linkedin.com/'));
   assert.equal(PORTFOLIO_PROFILE.links.leetcode, 'https://leetcode.com/u/Sumit_Raghuvanshi/');

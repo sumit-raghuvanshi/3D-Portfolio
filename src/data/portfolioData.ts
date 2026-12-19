@@ -86,7 +86,7 @@ export const PORTFOLIO_PROFILE: PortfolioProfile = {
     'Versatile MCA graduate (2026) with cross-functional experience spanning backend APIs (Java/Spring Boot, Python/FastAPI, Node.js), AWS & Linux NOC operations (ITIL/ITSM, incident triage, RCA), distributed data pipelines (PySpark, Airflow, Kafka), runbook-grounded Hybrid RAG systems, and photorealistic 3D asset production.',
   location: 'Chamba, Himachal Pradesh, India',
   availability: 'Immediate Joiner · Open to Relocation & Remote',
-  email: '36sraghuvasnhi@gmail.com',
+  email: '36sraghuvanshi@gmail.com',
   phone: '+91 9690054352',
   languages: 'English, Hindi',
   links: {

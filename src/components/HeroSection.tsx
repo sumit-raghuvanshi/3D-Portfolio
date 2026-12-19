@@ -1,11 +1,12 @@
 import { ArrowDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ACTION_PILLS, type AgencyPanelId } from '../data/agencyContent';
+import { PORTFOLIO_PROFILE } from '../data/portfolioData';
 import { useTypewriter } from '../hooks/useTypewriter';
 
 const HERO_PROMPT_TEXT =
   'Glad you stopped in. Good taste tends to find us. Now, what are we building?';
-const CONTACT_EMAIL = '36sraghuvanshi@gmail.com';
+const CONTACT_EMAIL = PORTFOLIO_PROFILE.email;
 
 interface HeroSectionProps {
   onSelectPanel: (panelId: AgencyPanelId) => void;

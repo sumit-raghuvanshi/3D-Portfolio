@@ -5,6 +5,7 @@ import {
   type AgencyPanelId,
   type InquiryValidationErrors,
 } from '../data/agencyContent';
+import { PORTFOLIO_PROFILE } from '../data/portfolioData';
 
 interface AgencyPanelModalProps {
   panelId: AgencyPanelId | null;
@@ -54,9 +55,32 @@ export function AgencyPanelModal({
     event.preventDefault();
     const nextErrors = validateInquiryForm({ name, email, message });
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length === 0) {
-      setSubmitted(true);
+    if (Object.keys(nextErrors).length > 0) {
+      return;
     }
+
+    const gmailComposeUrl = new URL('https://mail.google.com/mail/');
+    gmailComposeUrl.searchParams.set('view', 'cm');
+    gmailComposeUrl.searchParams.set('fs', '1');
+    gmailComposeUrl.searchParams.set('to', PORTFOLIO_PROFILE.email);
+    gmailComposeUrl.searchParams.set('su', `${content.title} from ${name.trim()}`);
+    gmailComposeUrl.searchParams.set(
+      'body',
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+    );
+
+    const composeWindow = window.open(gmailComposeUrl.toString(), '_blank');
+    if (composeWindow) {
+      composeWindow.opener = null;
+    } else {
+      window.location.href = `mailto:${PORTFOLIO_PROFILE.email}?subject=${encodeURIComponent(
+        `${content.title} from ${name.trim()}`
+      )}&body=${encodeURIComponent(
+        `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+      )}`;
+    }
+
+    setSubmitted(true);
   };
 
   return (
@@ -121,10 +145,17 @@ export function AgencyPanelModal({
           submitted ? (
             <div className="rounded-xl border border-black/15 bg-neutral-50 p-4">
               <p className="text-[15px] font-medium text-black">
-                Received — Your note has been delivered directly to Sumit Raghuvanshi.
+                Your Gmail draft is ready — review it and press Send.
               </p>
               <p className="text-[13px] text-black/65 mt-1">
-                Typical response time is within one business day from 36sraghuvasnhi@gmail.com.
+                Typical response time is within one business day at{' '}
+                <a
+                  href={`mailto:${PORTFOLIO_PROFILE.email}`}
+                  className="underline underline-offset-2"
+                >
+                  {PORTFOLIO_PROFILE.email}
+                </a>{' '}
+                .
               </p>
               <button
                 type="button"
