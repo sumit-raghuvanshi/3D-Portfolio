@@ -251,7 +251,6 @@ export function ProjectsBlendySlider({
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const logoUiRef = useRef<HTMLAnchorElement>(null);
   const tabsUiRef = useRef<HTMLDivElement>(null);
-  const accountUiRef = useRef<HTMLDivElement>(null);
   const stepperUiRef = useRef<HTMLDivElement>(null);
   const shopUiRef = useRef<HTMLButtonElement>(null);
   const nextPillUiRef = useRef<HTMLButtonElement>(null);
@@ -642,7 +641,6 @@ export function ProjectsBlendySlider({
       const uiSteps: Array<{ el: HTMLElement | null; delay: number }> = [
         { el: logoUiRef.current, delay: 220 },
         { el: tabsUiRef.current, delay: 300 },
-        { el: accountUiRef.current, delay: 380 },
         { el: stepperUiRef.current, delay: 460 },
         { el: shopUiRef.current, delay: 540 },
         { el: nextPillUiRef.current, delay: 620 },
@@ -1002,7 +1000,6 @@ export function ProjectsBlendySlider({
   const isLastProject = displayedTabIndex >= slides.length - 1;
   const nextIndex = wrapSlideIndex(displayedTabIndex + 1, slides.length);
   const nextSlide = slides[nextIndex] || slides[0];
-  const primaryProjectLink = currentSlide.project.links[0];
 
   return (
     <div
@@ -1200,6 +1197,32 @@ export function ProjectsBlendySlider({
                     </div>
                   </div>
                 </button>
+                <div
+                  className="blendy-project-actions"
+                  style={{
+                    left: `calc(${theme.bottleBox.x + theme.bottleBox.w} * var(--bu))`,
+                    top: `calc(${theme.bottleBox.y + theme.bottleBox.h + 12} * var(--bu))`,
+                  }}
+                >
+                  {project.links[0] && (
+                    <a
+                      href={project.links[0].url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub
+                    </a>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      lastInteractionRef.current = Date.now();
+                      onSelectProject(project);
+                    }}
+                  >
+                    Specs
+                  </button>
+                </div>
               </div>
 
               {/* Layer 4: Five sharp mid-size orbital stack badges */}
@@ -1229,6 +1252,7 @@ export function ProjectsBlendySlider({
         style={{ opacity: uiRevealed ? 1 : 0 }}
       >
         <header className="blendy-header">
+          <h2 className="sr-only">Selected Work</h2>
           <a
             ref={logoUiRef}
             href="/"
@@ -1241,39 +1265,13 @@ export function ProjectsBlendySlider({
             className="blendy-brand inline-flex items-center gap-2"
             aria-label={onBackHome ? 'Back to Home' : 'Selected Work'}
           >
-            {!embedded && onBackHome && (
+            {embedded && onBackHome && (
               <span aria-hidden="true" className="text-[0.55em] font-normal opacity-80">
                 ←
               </span>
             )}
-            <span>Selected Work</span>
+            {!embedded && <span>Selected Work</span>}
           </a>
-
-          <div ref={accountUiRef} className="blendy-account">
-            {primaryProjectLink && (
-              <a
-                href={primaryProjectLink.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:opacity-75 transition-opacity"
-              >
-                GitHub
-              </a>
-            )}
-            <span aria-hidden="true" className="opacity-90">
-              |
-            </span>
-            <button
-              type="button"
-              onClick={() => {
-                lastInteractionRef.current = Date.now();
-                onSelectProject(currentSlide.project);
-              }}
-              className="cursor-pointer bg-transparent border-0 hover:opacity-75 transition-opacity"
-            >
-              Specs
-            </button>
-          </div>
         </header>
 
         {/* Bottom-left animated project stepper (replaces prev arrow) */}
@@ -1289,7 +1287,7 @@ export function ProjectsBlendySlider({
                   key={project.id}
                   type="button"
                   aria-label={`Jump to ${theme.tabLabel}`}
-                  aria-pressed={isCurrent}
+                  aria-current={isCurrent ? 'true' : undefined}
                   onClick={() => navigateProjectIndex(idx)}
                   className={`blendy-step-pip ${isCurrent ? 'is-active' : ''}`}
                 >

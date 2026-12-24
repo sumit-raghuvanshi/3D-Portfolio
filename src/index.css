@@ -3,6 +3,22 @@
 :root {
   --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
   --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 16px;
+  --text-lg: 20px;
+  --text-xl: 28px;
+  --text-display: clamp(48px, 8vw, 96px);
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.82);
+  --text-muted: rgba(255, 255, 255, 0.65);
+  --text-dark: #111111;
+  --text-accent: #9f120a;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
 }
 
 html {
@@ -110,6 +126,28 @@ body {
   font-size: clamp(18px, 4vw, 26px);
 }
 
+.hero-mobile-pill-primary {
+  background: #ffffff;
+  color: #111111;
+  border: 1px solid #ffffff;
+}
+
+.hero-mobile-pill-secondary {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.hero-mobile-pill-primary:hover {
+  background: #111111;
+  color: #ffffff;
+}
+
+.hero-mobile-pill-secondary:hover {
+  background: #ffffff;
+  color: #111111;
+}
+
 @media (max-width: 767px) {
   .hero-video-media {
     transform: none !important;
@@ -130,8 +168,8 @@ body {
 /* Dedicated About Me (Responsive editorial showcase over full-bleed continuous background video) */
 .about-meadow-frame {
   --u: clamp(0.65px, calc(100vw / 1440), 1.15px);
-  --font-meadow-display: 'Grandstander', cursive, sans-serif;
-  --font-meadow-ui: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-meadow-display: var(--font-heading);
+  --font-meadow-ui: var(--font-body);
   position: relative;
   width: 100%;
   min-height: 100vh;
@@ -414,7 +452,7 @@ body {
   position: relative;
   z-index: 2;
   width: 100%;
-  padding: 22px 36px 24px;
+  padding: 22px clamp(24px, 5vw, 72px) 24px;
   background: linear-gradient(to top, rgba(8, 18, 30, 0.84) 0%, transparent 100%);
   display: flex;
   flex-wrap: wrap;
@@ -564,7 +602,9 @@ body {
   }
 
   .about-meadow-closing-bar {
-    padding: 18px 18px 22px;
+    padding:
+      18px max(24px, env(safe-area-inset-right))
+      22px max(24px, env(safe-area-inset-left));
     border-top: 1px solid rgba(255, 255, 255, 0.24);
     flex-direction: column;
     align-items: flex-start;
@@ -618,6 +658,18 @@ body {
     line-height: 1.25;
     padding: 0.55em 0.9em;
     margin: 0 0.2em 0.35em;
+  }
+
+  .hero-mobile-pill-primary {
+    background: #ffffff;
+    color: #111111;
+    border: 1px solid #ffffff;
+  }
+
+  .hero-mobile-pill-secondary {
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.55);
   }
 
   .hero-mobile-email {
@@ -679,7 +731,7 @@ body {
   overflow: hidden;
   user-select: none;
   touch-action: pan-y;
-  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   color: #ffffff;
 }
 
@@ -749,7 +801,7 @@ body {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  font-family: 'Poppins', system-ui, sans-serif;
+  font-family: var(--font-heading);
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
@@ -833,6 +885,34 @@ body {
   border-color: rgba(255, 255, 255, 0.72);
 }
 
+.blendy-project-actions {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--bu));
+  transform: translateX(-100%);
+  pointer-events: auto;
+  font-size: max(12px, calc(14 * var(--bu)));
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.blendy-project-actions a,
+.blendy-project-actions button {
+  padding: max(8px, calc(9 * var(--bu))) max(12px, calc(14 * var(--bu)));
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: var(--radius-pill);
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.blendy-project-actions a:hover,
+.blendy-project-actions button:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 .blendy-piece-outer {
   position: absolute;
 }
@@ -887,7 +967,7 @@ body {
 }
 
 .blendy-brand {
-  font-family: 'Baloo 2', cursive, sans-serif;
+  font-family: var(--font-heading);
   font-weight: 800;
   font-size: calc(34 * var(--bn));
   letter-spacing: -0.02em;
@@ -991,47 +1071,64 @@ body {
 
 .blendy-step-pip {
   position: relative;
-  width: calc(18 * var(--bn));
-  height: calc(5 * var(--bn));
+  width: calc(44 * var(--bn));
+  height: calc(44 * var(--bn));
   border-radius: 9999px;
   border: none;
   padding: 0;
   cursor: pointer;
+  background: transparent;
+  overflow: visible;
+  transition: background-color 0.3s ease;
+}
+
+.blendy-step-pip::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(18 * var(--bn));
+  height: calc(5 * var(--bn));
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
   background: rgba(255, 255, 255, 0.26);
-  overflow: hidden;
   transition: width 0.48s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease;
 }
 
-.blendy-step-pip:hover {
+.blendy-step-pip:hover::before {
   background: rgba(255, 255, 255, 0.48);
 }
 
-.blendy-step-pip.is-active {
+.blendy-step-pip.is-active::before {
   width: calc(42 * var(--bn));
   background: rgba(255, 255, 255, 0.28);
 }
 
 @keyframes blendy-pip-progress {
   0% {
-    transform: scaleX(0);
+    transform: translate(-50%, -50%) scaleX(0);
   }
   100% {
-    transform: scaleX(1);
+    transform: translate(-50%, -50%) scaleX(1);
   }
 }
 
 .blendy-step-pip-fill {
   position: absolute;
-  inset: 0;
+  left: 50%;
+  top: 50%;
+  width: calc(42 * var(--bn));
+  height: calc(5 * var(--bn));
   border-radius: 9999px;
   background: #ffffff;
+  transform: translate(-50%, -50%) scaleX(0);
   transform-origin: left center;
   animation: blendy-pip-progress 2.2s linear forwards;
 }
 
 .blendy-stage.is-scroll-scrub .blendy-step-pip-fill {
   animation: none;
-  transform: scaleX(1);
+  transform: translate(-50%, -50%) scaleX(1);
 }
 
 .blendy-next-pill {
@@ -1344,7 +1441,7 @@ body {
   user-select: none;
   background-color: var(--paper);
   color: var(--ink);
-  font-family: 'Inter Tight', 'Noto Sans JP', system-ui, sans-serif;
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -1370,9 +1467,9 @@ body {
 }
 
 .vhs-archive-root .lbl {
-  font-family: 'Inter Tight', 'Noto Sans JP', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
-  font-size: 10.5px;
+  font-size: 12px;
   line-height: 1;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1442,7 +1539,7 @@ body {
   position: absolute;
   z-index: 1;
   writing-mode: vertical-rl;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-body);
   font-weight: 800;
   font-size: min(19vh, 12.5vw);
   line-height: 1.02;
@@ -1570,7 +1667,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: calc(var(--vhs-ws) * 0.165);
   letter-spacing: 0.08em;
@@ -1586,7 +1683,7 @@ body {
   justify-content: center;
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: calc(var(--vhs-ws) * 0.24);
   letter-spacing: 0.05em;
@@ -1605,7 +1702,7 @@ body {
 }
 
 .vhs-spine-author {
-  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: calc(var(--vhs-ws) * 0.12);
   letter-spacing: 0.06em;
@@ -1615,7 +1712,7 @@ body {
 }
 
 .vhs-spine-year {
-  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: calc(var(--vhs-ws) * 0.155);
   letter-spacing: 0.08em;
@@ -1667,7 +1764,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: calc(var(--vhs-d) * 0.036);
   letter-spacing: 0.13em;
@@ -1677,7 +1774,7 @@ body {
 
 .vhs-cover-title {
   margin: calc(var(--H) * 0.014) 0 calc(var(--H) * 0.02);
-  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: calc(var(--vhs-d) * 0.105);
   line-height: 0.94;
@@ -1716,7 +1813,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: calc(var(--vhs-d) * 0.038);
   letter-spacing: 0.12em;
@@ -1789,7 +1886,7 @@ body {
 }
 
 .vhs-cap-title {
-  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: clamp(26px, 3.1vw, 42px);
   line-height: 1.08;
@@ -1798,8 +1895,8 @@ body {
 }
 
 .vhs-cap-sub {
-  font-size: 9.5px !important;
-  letter-spacing: 0.24em !important;
+  font-size: 12px;
+  letter-spacing: 0.18em;
   color: var(--cobalt);
 }
 
@@ -1810,9 +1907,9 @@ body {
 }
 
 .vhs-cap-year {
-  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-weight: 500;
-  font-size: 10.5px;
+  font-size: 12px;
   letter-spacing: 0.08em;
   color: var(--ink);
   text-transform: uppercase;
@@ -1888,7 +1985,7 @@ body {
   top: 17px;
   left: 50%;
   transform: translateX(-50%);
-  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-weight: 500;
   font-size: 9.5px;
   line-height: 1;
@@ -1986,7 +2083,7 @@ body {
   flex-direction: column;
   align-items: center;
   gap: 2px;
-  font-family: 'Inter Tight', 'Noto Sans JP', sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: 9px;
   line-height: 1;
@@ -1998,7 +2095,7 @@ body {
 }
 
 .vhs-cursor-jp {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-body);
   font-weight: 500;
   font-size: 8px;
 }
@@ -2092,7 +2189,7 @@ body {
 
 .vhs-detail-title {
   margin: 0;
-  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: clamp(38px, 4.6vw, 72px);
   line-height: 0.98;
@@ -2101,7 +2198,7 @@ body {
 }
 
 .vhs-detail-meta {
-  font-family: 'Inter Tight', system-ui, sans-serif;
+  font-family: var(--font-body);
   font-weight: 500;
   font-size: 12px;
   letter-spacing: 0.1em;
@@ -2111,7 +2208,7 @@ body {
 
 .vhs-detail-synopsis {
   margin: 0;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 16.5px;
   line-height: 1.48;
   max-width: 44ch;
@@ -2126,7 +2223,7 @@ body {
   flex-direction: column;
   gap: 6px;
   max-width: 48ch;
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: var(--font-serif);
   font-size: 14.5px;
   line-height: 1.44;
   color: rgba(20, 20, 20, 0.88);
@@ -2142,7 +2239,7 @@ body {
   position: absolute;
   left: 0;
   color: var(--cobalt);
-  font-family: 'Inter Tight', sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
 }
 
@@ -2154,7 +2251,7 @@ body {
 }
 
 .vhs-detail-credit {
-  font-family: 'Newsreader', Georgia, serif;
+  font-family: var(--font-serif);
   font-style: italic;
   font-size: 14.5px;
   color: var(--muted);
@@ -2383,7 +2480,7 @@ body {
   align-items: center;
   gap: 1.15rem;
   padding-right: 1.15rem;
-  font-family: 'Inter Tight', var(--font-body);
+  font-family: var(--font-body);
   font-size: 12.5px;
   font-weight: 500;
   line-height: 1.4;

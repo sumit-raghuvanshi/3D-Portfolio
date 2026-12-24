@@ -65,6 +65,9 @@ export function HeroSection({ onSelectPanel, onOpenSelectedWork }: HeroSectionPr
 
   return (
     <main className="hero-mobile-viewport viewport-height relative z-[1] flex flex-col justify-end pb-14 sm:pb-12 md:justify-center md:pb-0 px-5 sm:px-8 md:px-10 overflow-hidden">
+      <h1 className="sr-only">
+        Sumit Raghuvanshi — Engineering Portfolio &amp; Systems Showcase
+      </h1>
       <div className="hero-mobile-copy max-w-xl relative z-10">
         {/* 1. Blurred intro label */}
         <p
@@ -122,7 +125,11 @@ export function HeroSection({ onSelectPanel, onOpenSelectedWork }: HeroSectionPr
               key={pill.id}
               type="button"
               onClick={() => onSelectPanel(pill.id)}
-              className="hero-mobile-pill inline-flex items-center justify-center bg-white text-black border border-black/10 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-black hover:text-white transition-colors duration-250 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+              className={`hero-mobile-pill inline-flex items-center justify-center rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap transition-colors duration-250 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2 ${
+                pill.id === 'pitch'
+                  ? 'hero-mobile-pill-primary'
+                  : 'hero-mobile-pill-secondary'
+              }`}
             >
               {pill.label}
             </button>
@@ -132,7 +139,7 @@ export function HeroSection({ onSelectPanel, onOpenSelectedWork }: HeroSectionPr
             type="button"
             onClick={handleCopyEmail}
             aria-label={`Copy email address ${CONTACT_EMAIL}`}
-            className="hero-mobile-email inline-flex items-center justify-center gap-2 sm:gap-3 text-white bg-transparent border border-white rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-white hover:text-black transition-colors duration-250 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
+            className="hero-mobile-email hero-mobile-pill-secondary inline-flex items-center justify-center gap-2 sm:gap-3 rounded-full text-[13px] sm:text-[15px] px-4 sm:px-5 py-[0.3em] mx-[0.2em] mb-[0.4em] whitespace-nowrap hover:bg-white hover:text-black transition-colors duration-250 ease-out cursor-pointer focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-2"
           >
             <span>
               {copied ? 'Copied: ' : 'Reach us: '}
@@ -166,7 +173,7 @@ export function HeroSection({ onSelectPanel, onOpenSelectedWork }: HeroSectionPr
           onOpenSelectedWork();
         }}
         aria-label="Scroll to Selected Work projects"
-        className="hero-mobile-scroll absolute bottom-4 right-5 sm:bottom-8 sm:right-8 z-10 inline-flex items-center gap-2 text-[12px] sm:text-[13px] tracking-[0.06em] uppercase text-white/80 hover:text-white transition-colors duration-250 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
+        className="hero-mobile-scroll absolute bottom-4 right-5 sm:bottom-8 sm:right-8 z-10 inline-flex items-center gap-2 text-[12px] sm:text-[13px] tracking-[0.06em] normal-case text-white/80 hover:text-white transition-colors duration-250 focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-4"
         style={{
           opacity: pillsVisible ? 1 : 0,
           transform: pillsVisible ? 'translateY(0)' : 'translateY(6px)',

@@ -1374,7 +1374,7 @@ export function ExperienceArchivePage({
                   x="30"
                   y="56"
                   fill={detailPosterMetaInk}
-                  fontFamily="'Inter Tight', system-ui, sans-serif"
+                  fontFamily="var(--font-body)"
                   fontSize="15"
                   fontWeight="600"
                   letterSpacing="2.4"
@@ -1387,7 +1387,7 @@ export function ExperienceArchivePage({
                   y="56"
                   textAnchor="end"
                   fill={detailPosterMetaInk}
-                  fontFamily="'Inter Tight', system-ui, sans-serif"
+                  fontFamily="var(--font-body)"
                   fontSize="15"
                   fontWeight="700"
                   letterSpacing="2"
@@ -1398,7 +1398,7 @@ export function ExperienceArchivePage({
                   x="30"
                   y="124"
                   fill={detailPosterInk}
-                  fontFamily="'Inter Tight', system-ui, sans-serif"
+                  fontFamily="var(--font-body)"
                   fontSize="46"
                   fontWeight="700"
                   letterSpacing="-1"
@@ -1410,7 +1410,7 @@ export function ExperienceArchivePage({
                     x="30"
                     y="174"
                     fill={detailPosterInk}
-                    fontFamily="'Inter Tight', system-ui, sans-serif"
+                    fontFamily="var(--font-body)"
                     fontSize="46"
                     fontWeight="700"
                     letterSpacing="-1"
@@ -1439,7 +1439,7 @@ export function ExperienceArchivePage({
                   x="30"
                   y="852"
                   fill={detailChapter.coverVariant === 'duotone-cobalt' ? '#F3F0EA' : '#141414'}
-                  fontFamily="'Inter Tight', system-ui, sans-serif"
+                  fontFamily="var(--font-body)"
                   fontSize="16"
                   fontWeight="600"
                   letterSpacing="2.2"
@@ -1460,7 +1460,7 @@ export function ExperienceArchivePage({
                   y="850"
                   textAnchor="middle"
                   fill={detailChapter.coverVariant === 'duotone-cobalt' ? '#F3F0EA' : '#141414'}
-                  fontFamily="'Inter Tight', system-ui, sans-serif"
+                  fontFamily="var(--font-body)"
                   fontSize="16"
                   fontWeight="700"
                   letterSpacing="1.6"
